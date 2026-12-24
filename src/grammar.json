@@ -256,6 +256,10 @@
       "members": [
         {
           "type": "SYMBOL",
+          "name": "any"
+        },
+        {
+          "type": "SYMBOL",
           "name": "identifier"
         },
         {
@@ -323,6 +327,10 @@
           "name": "paren_expr"
         }
       ]
+    },
+    "any": {
+      "type": "STRING",
+      "value": "any"
     },
     "atomic": {
       "type": "SEQ",

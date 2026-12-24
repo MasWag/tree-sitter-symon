@@ -31,6 +31,8 @@
   "ignore"
 ] @keyword
 
+(any) @keyword
+
 ; 6. Operators
 [
   "=="

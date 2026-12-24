@@ -96,6 +96,7 @@ module.exports = grammar({
     ),
 
     expr: $ => choice(
+      $.any,
       $.identifier,
       $.atomic,
       $.concat,
@@ -114,6 +115,11 @@ module.exports = grammar({
       $.ignore,
       $.paren_expr
     ),
+
+    /**
+     * Wildcard matching one event of any declared signature
+     */
+    any: $ => 'any',
 
     atomic: $ => seq(
       $.identifier,

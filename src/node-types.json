@@ -205,6 +205,10 @@
           "named": true
         },
         {
+          "type": "any",
+          "named": true
+        },
+        {
           "type": "atomic",
           "named": true
         },
@@ -832,6 +836,10 @@
     "named": false
   },
   {
+    "type": "any",
+    "named": true
+  },
+  {
     "type": "expr",
     "named": false
   },
@@ -854,11 +862,11 @@
   },
   {
     "type": "number",
-    "named": false
+    "named": true
   },
   {
     "type": "number",
-    "named": true
+    "named": false
   },
   {
     "type": "one_of",
