@@ -29,6 +29,7 @@
   "all_of"
   "and"
   "ignore"
+  "any"
 ] @keyword
 
 ; 6. Operators

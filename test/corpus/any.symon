@@ -1,0 +1,92 @@
+=======================================
+Any event
+=======================================
+
+signature foo {
+}
+
+any*; foo(); any
+---------------------------------------
+
+(source_file
+  (signature
+    (identifier))
+  (expr
+    (concat
+      (expr
+        (concat
+          (expr
+            (kleene_star
+              (expr
+                (any))))
+          (expr
+            (atomic
+              (identifier)))))
+      (expr
+        (any)))))
+
+=======================================
+Any event in blocks
+=======================================
+
+signature foo {
+    x: string;
+}
+
+within (<= 5) {
+    zero_or_more { any };
+    foo(x)
+}
+---------------------------------------
+
+(source_file
+  (signature
+    (identifier)
+    (string_definition
+      (identifier)))
+  (expr
+    (within
+      (timing_constraint
+        (half_guard
+          (numeric_expr
+            (number))))
+      (expr
+        (concat
+          (expr
+            (zero_or_more
+              (expr
+                (any))))
+          (expr
+            (atomic
+              (identifier)
+              (arg_list
+                (identifier)))))))))
+
+=======================================
+Identifiers starting with any
+=======================================
+
+signature any_foo {
+}
+
+expr anything {
+    any_foo()
+}
+
+anything; any
+---------------------------------------
+
+(source_file
+  (signature
+    (identifier))
+  (def_expr
+    (identifier)
+    (expr
+      (atomic
+        (identifier))))
+  (expr
+    (concat
+      (expr
+        (identifier))
+      (expr
+        (any)))))
